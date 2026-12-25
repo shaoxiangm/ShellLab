@@ -1,0 +1,194 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 ShellLab contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShellLab — Linux / Shell 实训</title><meta name="description" content="面向工程测试的交互式 Linux 和 Shell 实训平台"><style>
+:root{--bg:#f5f7f8;--paper:#fff;--ink:#152831;--muted:#647680;--line:#dce5e8;--accent:#007f6a;--soft:#e7f5ef;--shadow:0 5px 20px #1c3e4810;color-scheme:light}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #29bb9f;outline-offset:3px}a{color:inherit;text-decoration:none}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:13px;font-size:25px;line-height:1.03;font-weight:750;letter-spacing:-1px}.brand small{display:block;color:var(--muted);font-weight:400;font-size:12px;letter-spacing:1px;margin-top:6px}.logo{background:#10282c;color:#6fe2b8;border-radius:11px;padding:12px;font:700 25px/1 monospace}.mint{color:var(--accent)}.header-right{display:flex;align-items:center;gap:18px}.online{font-size:13px;color:var(--muted);display:flex;gap:7px;align-items:center}.online i{height:7px;width:7px;border-radius:50%;background:#26b18a}button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;padding:7px 13px;font-size:13px;font-weight:600}button:hover{border-color:var(--accent);color:var(--accent)}.quiet{background:transparent}.layout{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:calc(100vh - 122px)}aside{background:var(--paper);border-right:1px solid var(--line);padding:30px 17px;display:flex;flex-direction:column}.sidebar-title{font-size:14px;font-weight:700;display:flex;justify-content:space-between;padding:0 7px}.sidebar-title span{color:var(--accent);font:600 13px/1.8 monospace}.progress{margin:10px 7px 25px;height:5px;background:var(--line);border-radius:100px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:#20ac90;transition:.3s}nav{display:grid;gap:5px}.nav-btn{width:100%;text-align:left;display:grid;grid-template-columns:31px 1fr 24px;align-items:center;border:none;padding:12px 10px;background:transparent;gap:6px;font-weight:500;font-size:14px}.nav-btn .num{font:12px monospace;color:var(--muted)}.nav-btn small{display:block;font-size:11px;color:var(--muted);margin-top:2px}.nav-btn strong{font-size:14px}.nav-btn.active{background:var(--soft);color:var(--accent)}.nav-btn.active .num{color:var(--accent)}.nav-count{font:11px monospace;color:var(--muted);text-align:right}.nav-count.done{color:var(--accent)}.side-note{margin-top:auto;padding:18px 7px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.side-note b{color:var(--ink);font-size:13px}main{min-width:0;max-width:1540px;width:100%;margin:auto;padding:34px 34px 28px;align-self:start}.eyebrow{color:var(--accent);font:600 12px/1.6 monospace;letter-spacing:1.7px;text-transform:uppercase}.heading{display:flex;justify-content:space-between;gap:18px;align-items:center;margin:7px 0 28px}h1{font-size:34px;letter-spacing:-1px;line-height:1.25;margin:0 0 10px}.heading p{margin:0;color:var(--muted);font-size:15px}.level{color:var(--accent);border:1px solid #a5d9cb;background:var(--soft);font-size:12px;white-space:nowrap;padding:4px 12px;border-radius:100px}.workspace{display:grid;grid-template-columns:minmax(235px, 0.78fr) minmax(400px,1.45fr);gap:20px}.training,.right{min-width:0;display:flex;flex-direction:column;gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:var(--shadow)}.task-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:15px}.task-top span{color:var(--muted);font-size:12px}.task-top .task-label{color:var(--accent);font-weight:700}.task h2{font-size:22px;line-height:1.4;margin:4px 0 12px}.task p{font-size:15px;color:var(--muted);margin:0 0 18px}.goal{background:var(--bg);padding:12px 14px;border-left:3px solid var(--accent);border-radius:5px;font-size:14px;white-space:pre-wrap}.task-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.primary:hover{background:#006957;color:#fff}.hintbox{margin-top:12px;background:var(--soft);border-radius:6px;padding:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}#feedback{font-size:13px;margin-top:12px;color:var(--muted)}#feedback.success{color:var(--accent);font-weight:700}.reference{padding:18px 20px}.cheat-row{display:flex;justify-content:space-between;gap:10px;align-items:start;border-top:1px solid var(--line);padding:10px 0;font-size:13px}.cheat-row code{color:var(--accent);font:600 13px monospace;overflow-wrap:anywhere}.cheat-row span{text-align:right;color:var(--muted);font-size:13px}.terminal{border-radius:12px;overflow:hidden;background:#101d24;color:#d3e5e5;box-shadow:0 8px 22px #0a24312a;min-width:0;border:1px solid #293d43}.terminal-top{background:#1c3037;display:grid;grid-template-columns:55px 1fr auto;align-items:center;gap:8px;padding:11px 13px;color:#a4b9bf;font:12px monospace}.lights{display:flex;gap:6px}.lights i{height:9px;width:9px;border-radius:50%;background:#ff7068}.lights i:nth-child(2){background:#e6bf57}.lights i:nth-child(3){background:#5fc798}.terminal-actions{display:flex;gap:6px}.terminal button{color:#abbfc3;background:transparent;border:1px solid #365057;padding:3px 7px;font-size:11px}.terminal button:hover{color:white;border-color:#80cfbc}.terminal-body{height:365px;overflow:auto;padding:18px;font:14px/1.65 "Cascadia Code",Consolas,"SFMono-Regular",monospace;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#456069 transparent}.log-line{white-space:pre-wrap;overflow-wrap:anywhere}.log-info{color:#77989e}.log-error{color:#ffa9a2}.log-ok{color:#78dab6}.log-command{color:#f3faf9}.prompt{color:#6fe2b8;font-weight:bold}#commandForm{display:flex;gap:8px;align-items:center;min-width:0;white-space:normal}#prompt{color:#6fe2b8;font-weight:bold;flex-shrink:0;max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#command{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;caret-color:#6fe2b8;font:inherit;padding:0}#command::placeholder{color:#708b91}#commandForm button{flex-shrink:0;font-size:14px}.terminal-footer{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;font:11px monospace;color:#88a5ac;background:#1a2d34}.fs{padding:15px 18px}.fs .task-top{margin-bottom:8px}.file-list{display:flex;flex-wrap:wrap;gap:7px}.file{border:1px solid var(--line);padding:5px 9px;font:12px monospace;color:var(--muted);border-radius:6px;background:var(--bg)}.file.dir{color:var(--accent)}.note{color:var(--muted);font-size:12px;padding:0 2px}footer{display:flex;justify-content:space-between;padding:13px 36px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;background:var(--paper)}[hidden]{display:none!important}body.dark{--bg:#102027;--paper:#182c33;--ink:#e9f3f4;--muted:#a1b7bc;--line:#32474d;--accent:#78dab6;--soft:#204439;color-scheme:dark;--shadow:none}body.dark .primary{color:#10282c}body.dark .level{border-color:#40755f}
+@media(max-width:1050px){.layout{grid-template-columns:214px 1fr}main{padding:25px 22px}.workspace{grid-template-columns:1fr}.training{display:contents}.task{order:0}.right{order:1}.reference{order:2}.workspace{display:flex;flex-direction:column}.terminal-body{height:350px}.side-note{margin-top:22px}}
+@media(max-width:670px){header{height:65px;padding:0 14px}.brand{font-size:22px;gap:8px}.brand small{font-size:10px}.logo{font-size:19px;padding:10px}.header-right{gap:5px}.online{display:none}.header-right button{font-size:11px;padding:6px 8px}.layout{display:block}aside{padding:13px 14px;border-right:0;border-bottom:1px solid var(--line)}.sidebar-title{padding:0}.progress{margin:7px 0 12px}nav{display:flex;overflow-x:auto;gap:6px}.nav-btn{display:flex;min-width:135px;white-space:nowrap;padding:8px;gap:5px;border:1px solid var(--line)}.nav-btn small,.nav-count,.side-note{display:none}main{padding:22px 14px}h1{font-size:27px}.heading{align-items:start;margin-bottom:18px}.heading p{font-size:13px}.card{padding:17px}.terminal-top{grid-template-columns:42px 1fr auto;font-size:10px;padding:8px}.terminal-body{padding:12px;height:320px;font-size:12px}.terminal-footer span:nth-child(2){display:none}footer{padding:12px 14px}}
+
+</style></head>
+<body>
+<header><a class="brand" href="./"><span class="logo">&gt;_</span><span>Shell<span class="mint">Lab</span><small>工程命令行实训</small></span></a><div class="header-right"><span class="online"><i></i> 模拟环境就绪</span><button id="theme" title="切换主题" aria-label="切换主题">☼</button><button id="resetAll" class="quiet">重置进度</button></div></header>
+<div class="layout">
+<aside><div class="sidebar-title">学习路线 <span id="progressText">0 / 24</span></div><div class="progress"><i id="progressFill"></i></div><nav id="nav" aria-label="课程章节"></nav><div class="side-note"><b>实际工程场景</b><p>车辆测试、日志诊断、权限管理与自动化测试。</p><p>本地浏览器保存进度，无需账户。</p></div></aside>
+<main>
+<div class="eyebrow" id="eyebrow"></div><div class="heading"><div><h1 id="lessonTitle"></h1><p id="lessonDesc"></p></div><span class="level" id="level"></span></div>
+<div class="workspace">
+<section class="training">
+<div class="card task" id="taskCard"><div class="task-top"><span class="task-label">当前任务</span><span id="taskCounter"></span></div><h2 id="taskTitle"></h2><p id="taskDesc"></p><div id="taskGoal" class="goal"></div><div class="task-buttons"><button id="hint">提示</button><button id="solution">查看解析</button><button id="next" class="primary" hidden>下一题</button></div><div class="hintbox" id="hintbox" hidden></div><div id="feedback" aria-live="polite"></div></div>
+<div class="card reference"><div class="task-top"><b>命令速查</b><span>参考手册</span></div><div id="cheat"></div></div>
+</section>
+<section class="right">
+<div class="terminal"><div class="terminal-top"><div class="lights"><i></i><i></i><i></i></div><span> trainee@vehicle-lab: ~ </span><div class="terminal-actions"><button id="clear">清屏</button><button id="restart">重置环境</button></div></div><div class="terminal-body" id="terminal" role="log" aria-label="终端输出"><div id="history"></div><form id="commandForm" autocomplete="off"><span id="prompt"></span><input id="command" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="输入 Shell 命令" placeholder="输入命令..." name="command"><button type="submit" aria-label="运行命令">↵</button></form></div><div class="terminal-footer"><span>Enter 运行 · ↑↓ 历史 · Tab 补全</span><span> Bash-compatible subset</span></div></div>
+<div class="card fs"><div class="task-top"><b>当前目录</b><span id="cwd"></span></div><div id="files" class="file-list"></div></div>
+<div class="note">ⓘ 这是隔离的教学模拟器，不执行真实电脑命令。网络、进程和权限场景使用模拟数据。</div>
+</section>
+</div>
+</main>
+</div>
+<footer>ShellLab · Linux/Shell Learning Lab <span>MIT License · v1.0</span></footer>
+<script>
+// engine.js
+/* A deliberately constrained, browser-only shell model. Never evaluates JS or host commands. */
+class Shell {
+ constructor(seed={}){this.home='/home/trainee';this.cwd=this.home;this.fs={};this.env={HOME:this.home,USER:'trainee',SHELL:'/bin/bash',PATH:'/usr/local/bin:/usr/bin:/bin'};this.procs=[{pid:1,name:'init',cpu:'0.0',mem:'0.1'},{pid:241,name:'vehicle_sim',cpu:'43.1',mem:'12.3'},{pid:325,name:'logger',cpu:'0.5',mem:'1.0'}];this.events=[];this.last=0;['/','/home',this.home,'/tmp','/etc','/var','/var/log','/usr','/usr/bin','/bin'].forEach(p=>this.fs[p]={type:'dir',mode:'755'});this.fs['/etc/os-release']={type:'file',text:'NAME="ShellLab Linux"\nVERSION="1.0"\n',mode:'644'};for(const [path,value] of Object.entries(seed)) this.add(path,value);}
+ path(p=''){p=p.replace(/^~(?=\/|$)/,this.home).replace(/\$([A-Za-z_][A-Za-z0-9_]*)/g,(_,v)=>this.env[v]||'');const out=[];for(const x of (p.startsWith('/')?p:this.cwd+'/'+p).split('/')){if(x==='..')out.pop();else if(x&&x!=='.')out.push(x)}return '/'+out.join('/')}
+ parent(p){return p.slice(0,p.lastIndexOf('/'))||'/'}
+ add(p,value){p=this.path(p);if(!this.fs[this.parent(p)]&&p!=='/')this.add(this.parent(p),null);this.fs[p]=value===null?{type:'dir',mode:'755'}:{type:'file',text:typeof value==='string'?value:(value.text||''),mode:typeof value==='object'&&value.mode?value.mode:'644'};return p}
+ list(p=this.cwd){return Object.entries(this.fs).filter(([k])=>k!==p&&this.parent(k)===p).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>({name:k.split('/').pop(),path:k,...v}))}
+ tokenize(s){const out=[];let word='',quote='',started=false;for(let i=0;i<s.length;i++){let c=s[i];if(quote){if(c===quote){quote=''}else if(c==='\\'&&quote==='"'&&i+1<s.length){word+=s[++i]}else word+=c;continue}if(c==='"'||c==="'"){quote=c;started=true;continue}if(c==='\\'&&i+1<s.length){word+=s[++i];started=true;continue}if(/\s/.test(c)||'|>'.includes(c)){if(started||word){out.push(word);word='';started=false}if(c==='|'||c==='>'){if(c==='>'&&s[i+1]==='>'){out.push('>>');i++}else out.push(c)}}else{word+=c;started=true}}if(quote)throw Error('引号未闭合');if(started||word)out.push(word);return out}
+ run(line){let tokens;try{tokens=this.tokenize(line)}catch(e){return {out:e.message,error:true}}if(!tokens.length)return {out:''};let segments=[[]];for(const t of tokens){if(t==='|')segments.push([]);else segments.at(-1).push(t)}let result={out:''};for(const seg of segments){if(!seg.length){result={out:'syntax error near unexpected token |',error:true};break}let red=-1;for(let i=0;i<seg.length;i++)if(seg[i]==='>'||seg[i]==='>>'){red=i;break}let args=red>=0?seg.slice(0,red):seg;let cmd=args.shift();result=this.execute(cmd,args,result.out);if(red>=0&&!result.error){const target=seg[red+1];if(!target||seg.length!==red+2){result={out:'syntax error: 重定向需要一个文件',error:true}}else{const p=this.path(target);if(this.fs[this.parent(p)]?.type!=='dir'||this.fs[p]?.type==='dir'){result={out:'无法写入 '+target,error:true}}else{let old=seg[red]==='>>'?(this.fs[p]?.text||''):'';this.fs[p]={type:'file',mode:this.fs[p]?.mode||'644',text:old+result.out+(result.out&&!result.out.endsWith('\n')?'\n':'')};result={out:''}}}}this.events.push({cmd,args,line,ok:!result.error});if(result.error)break}this.last=result.error?1:0;return result}
+ execute(cmd,args,stdin=''){const exp=s=>s.replace(/\$\?/g,String(this.last)).replace(/\$([A-Za-z_][A-Za-z0-9_]*)/g,(_,v)=>this.env[v]||'').replace(/^~(?=\/|$)/,this.home);args=args.map(exp);const opt=args.filter(a=>a.startsWith('-'));const vals=args.filter(a=>!a.startsWith('-'));const flags=opt.join('');const ok=(out='')=>({out});const err=out=>({out,error:true});const get=(a)=>this.fs[this.path(a)];const files=vals.map(a=>this.path(a));const read=(p)=>this.fs[p]?.type==='file'?this.fs[p].text:null;const input=()=>files.length?files.map(p=>read(p)).join(''):stdin;const invalidFiles=()=>files.some(p=>read(p)===null);const permission=m=>[...m].map(n=>['---','--x','-w-','-wx','r--','r-x','rw-','rwx'][+n]||'---').join('');
+ switch(cmd){
+ case 'help':return ok('可用命令: pwd ls cd mkdir touch cp mv rm rmdir cat echo head tail grep wc sort uniq chmod whoami id ps top kill free df du uname hostname ping ip curl ssh env printenv export bash sh which clear history help\n支持管道 | 与重定向 > >>；此处为教学模拟子集。');
+ case 'pwd':return ok(this.cwd);case 'whoami':return ok('trainee');case 'id':return ok('uid=1000(trainee) gid=1000(trainee) groups=1000(trainee)');case 'hostname':return ok('vehicle-lab');case 'uname':return ok(flags.includes('a')?'Linux vehicle-lab 6.8.0-shelllab x86_64 GNU/Linux':'Linux');
+ case 'cd':{let p=this.path(vals[0]||this.home);if(this.fs[p]?.type!=='dir')return err('cd: '+(vals[0]||p)+': No such directory');this.cwd=p;return ok()}
+ case 'ls':{let p=this.path(vals[0]||this.cwd);if(!this.fs[p])return err('ls: cannot access: '+p);let entries=this.fs[p].type==='file'?[{name:p.split('/').pop(),...this.fs[p]}]:this.list(p);if(!flags.includes('a'))entries=entries.filter(x=>!x.name.startsWith('.'));return ok(flags.includes('l')?entries.map(x=>(x.type==='dir'?'d':'-')+permission(x.mode)+' 1 trainee trainee '+String(x.text?.length||4096).padStart(5)+' '+x.name).join('\n'):entries.map(x=>x.name+(x.type==='dir'?'/':'')).join('  '))}
+ case 'mkdir':case 'touch':{if(!vals.length)return err(cmd+': missing operand');for(const p of files){if(!this.fs[this.parent(p)]&&!(cmd==='mkdir'&&flags.includes('p')))return err(cmd+': No such file or directory: '+p);if(cmd==='mkdir'&&this.fs[p]&&!flags.includes('p'))return err('mkdir: File exists');if(!this.fs[p])this.add(p,cmd==='mkdir'?null:'')}return ok()}
+ case 'cat':if(!files.length)return ok(stdin);if(invalidFiles())return err('cat: 文件不存在或为目录');return ok(input().replace(/\n$/,''));
+ case 'echo':return ok(args.join(' '));
+ case 'cp':case 'mv':{if(files.length!==2||!this.fs[files[0]])return err(cmd+': 需要存在的源文件和目标路径');const from=files[0];let to=files[1];if(this.fs[to]?.type==='dir')to+=(to==='/'?'':'/')+from.split('/').pop();if(this.fs[this.parent(to)]?.type!=='dir')return err(cmd+': 目标目录不存在');if(this.fs[from].type==='dir'&&cmd==='cp'&&!flags.includes('r'))return err('cp: omitting directory (use -r)');if(to===from||to.startsWith(from+'/'))return err(cmd+': invalid destination');for(const p of Object.keys(this.fs).filter(x=>x===from||x.startsWith(from+'/'))){this.fs[to+p.slice(from.length)]={...this.fs[p]};if(cmd==='mv')delete this.fs[p]}return ok()}
+ case 'rm':case 'rmdir':{if(!files.length)return err(cmd+': missing operand');for(const p of files){if(['/',this.home,'/home'].includes(p))return err('模拟器：禁止删除根目录或主目录');if(!this.fs[p]){if(flags.includes('f'))continue;return err(cmd+': No such file or directory')}let kids=Object.keys(this.fs).filter(x=>x.startsWith(p+'/'));if(cmd==='rmdir'&&(this.fs[p].type!=='dir'||kids.length))return err('rmdir: Directory not empty or not a directory');if(this.fs[p].type==='dir'&&cmd==='rm'&&!flags.includes('r'))return err('rm: Is a directory (use -r)');for(const x of kids)delete this.fs[x];delete this.fs[p]}return ok()}
+ case 'head':case 'tail':{let n=10;let rest=args.slice();if(rest[0]==='-n'){n=Number(rest[1]);rest=rest.slice(2)}else if(/^-[0-9]+$/.test(rest[0]||'')){n=Number(rest[0].slice(1));rest=rest.slice(1)}if(!Number.isInteger(n)||n<0)return err(cmd+': invalid line count');let s=rest.length?read(this.path(rest[0])):stdin;if(s===null)return err(cmd+': No such file');let lines=s.replace(/\n$/,'').split('\n');return ok((n===0?[]:cmd==='head'?lines.slice(0,n):lines.slice(-n)).join('\n'))}
+ case 'grep':{let pattern=vals[0];if(pattern===undefined)return err('grep: missing pattern');let s=vals.length>1?vals.slice(1).map(p=>read(this.path(p))).join(''):stdin;if(vals.slice(1).some(p=>read(this.path(p))===null))return err('grep: No such file');let r;try{r=new RegExp(pattern,flags.includes('i')?'i':'')}catch{return err('grep: invalid regular expression')}let found=s.replace(/\n$/,'').split('\n').map((line,i)=>({line,i})).filter(x=>flags.includes('v')?!r.test(x.line):r.test(x.line));return ok(flags.includes('c')?String(found.length):found.map(x=>(flags.includes('n')?(x.i+1)+':':'')+x.line).join('\n'))}
+ case 'wc':{if(invalidFiles())return err('wc: No such file');let s=input(),lines=s?s.replace(/\n$/,'').split('\n').length:0,words=s.trim()?s.trim().split(/\s+/).length:0;return ok((flags.includes('l')?lines:flags.includes('w')?words:flags.includes('c')?s.length:[lines,words,s.length].join(' '))+(vals.length?' '+vals.join(' '):''))}
+ case 'sort':case 'uniq':{if(invalidFiles())return err(cmd+': No such file');let lines=input().replace(/\n$/,'').split('\n');if(cmd==='sort'){lines.sort();if(flags.includes('r'))lines.reverse();if(flags.includes('u'))lines=[...new Set(lines)]}else{let out=[];for(let l of lines){let prev=out.at(-1);if(prev&&prev.l===l)prev.n++;else out.push({l,n:1})}lines=out.map(x=>flags.includes('c')?x.n+' '+x.l:x.l)}return ok(lines.join('\n'))}
+ case 'chmod':{if(vals.length!==2||!get(vals[1]))return err('chmod: 需要权限模式和存在的文件');let f=get(vals[1]),mode=vals[0];if(/^[0-7]{3}$/.test(mode))f.mode=mode;else if(mode==='+x'||mode==='u+x'){let m=[...f.mode];m[0]=String(+m[0]|1);if(mode==='+x'){m[1]=String(+m[1]|1);m[2]=String(+m[2]|1)}f.mode=m.join('')}else return err('chmod: 本模拟器支持三位数字或 +x/u+x');return ok()}
+ case 'ps':case 'top':return ok('PID   USER     %CPU %MEM COMMAND\n'+this.procs.map(p=>String(p.pid).padEnd(6)+'trainee  '+p.cpu.padStart(4)+' '+p.mem.padStart(4)+' '+p.name).join('\n'));
+ case 'kill':{let pid=Number(vals[0]);if(pid===1)return err('kill: Operation not permitted');let i=this.procs.findIndex(p=>p.pid===pid);if(i===-1)return err('kill: No such process');this.procs.splice(i,1);return ok()}
+ case 'free':return ok('              total       used       free\nMem:          8.0Gi      2.1Gi      5.9Gi\nSwap:         2.0Gi         0B      2.0Gi');
+ case 'df':return ok('Filesystem     Size  Used Avail Use% Mounted on\n/dev/vda1       64G   18G   46G  29% /');
+ case 'du':{let p=this.path(vals[0]||this.cwd);if(!this.fs[p])return err('du: No such file');let size=Object.entries(this.fs).filter(([k])=>k===p||k.startsWith(p+'/')).reduce((a,[,v])=>a+(v.text?.length||4096),0);return ok(Math.ceil(size/1024)+'K\t'+p)}
+ case 'ip':return ok('1: lo: <LOOPBACK,UP>\n    inet 127.0.0.1/8\n2: eth0: <UP>\n    inet 192.168.1.10/24');
+ case 'ping':{let host=vals.at(-1)||'';if(!host)return err('ping: usage error: Destination address required');return ok('PING '+host+'\n64 bytes from '+host+': icmp_seq=1 ttl=64 time=1.20 ms\n--- '+host+' ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss (模拟)')}
+ case 'curl':return vals.length?ok('HTTP/1.1 200 OK\nContent-Type: application/json\n\n{"vehicle":"ready","status":"ok"} (模拟)'):err('curl: no URL specified');
+ case 'ssh':return vals.length?ok('Connecting to '+vals[0]+' ...\nConnected to simulated remote test bench. (教学模拟，不建立连接)'):err('ssh: missing destination');
+ case 'env':return ok(Object.entries(this.env).map(([k,v])=>k+'='+v).join('\n'));
+ case 'printenv':return ok(vals.length?vals.map(v=>this.env[v]||'').join('\n'):Object.entries(this.env).map(([k,v])=>k+'='+v).join('\n'));
+ case 'export':{for(const val of args){let m=val.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);if(!m)return err('export: expected NAME=value');this.env[m[1]]=m[2]}return ok()}
+ case 'which':return ok(vals.map(v=>'/usr/bin/'+v).join('\n'));
+ case 'bash':case 'sh':{let p=this.path(vals[0]||'');let f=this.fs[p];if(f?.type!=='file')return err(cmd+': No such file');let output=[];let scriptDepth=this.scriptDepth||0;if(scriptDepth>=5)return err('script recursion limit');this.scriptDepth=scriptDepth+1;try{for(let l of f.text.split('\n').slice(0,100)){l=l.trim();if(!l||l.startsWith('#'))continue;let r=this.run(l);if(r.out)output.push(r.out);if(r.error)return err(output.join('\n'))}}finally{this.scriptDepth=scriptDepth}return ok(output.join('\n'))}
+ default:if(cmd.startsWith('./')&&get(cmd)?.type==='file'){if(!(Number(get(cmd).mode[0])&1))return err(cmd+': Permission denied');return this.execute('bash',[cmd],stdin)}return err(cmd+': command not found. 输入 help 查看支持命令。')
+ }}
+}
+if(typeof module!=='undefined')module.exports=Shell;
+
+// lessons.js
+const H='/home/trainee';
+const lesson=(title,en,desc,level,seed,cheat,tasks)=>({title,en,desc,level,seed,cheat,tasks});
+const t=(title,desc,goal,hint,solution,check)=>({title,desc,goal,hint,solution,check});
+const ev=(s,cmd,pred=()=>true)=>s.events.some(e=>e.ok&&e.cmd===cmd&&pred(e.args,e));
+const has=(s,p)=>!!s.fs[s.path(p)];
+const content=(s,p)=>s.fs[s.path(p)]?.text||'';
+const courses=[
+lesson('文件系统与基础命令','FILESYSTEM','从零搭建车辆测试目录，掌握终端的基础操作。','入门',{'project':null,'project/README.md':'Vehicle test workspace\n'},
+[['pwd','当前工作目录'],['ls -la','详细列出文件'],['cd <dir>','切换目录'],['mkdir -p <dir>','创建目录'],['touch <file>','创建空文件'],['cp / mv / rm','复制、移动、删除']],
+[
+t('确认工作目录','进入新的测试终端后，先确认自己所在的位置，避免误操作。','执行命令输出当前的绝对路径。','Print working directory 的缩写。','pwd\n该命令打印当前工作目录。',s=>ev(s,'pwd')),
+t('创建测试日志目录','将车辆测试输出整理到专门的目录。','在主目录创建 vehicle-test/logs 目录。','使用 mkdir 的 -p 参数创建多级目录。','mkdir -p ~/vehicle-test/logs',s=>s.fs[H+'/vehicle-test/logs']?.type==='dir'),
+t('创建日志文件','进入测试目录，并建立用于记录车辆状态的日志。','切换到 ~/vehicle-test/logs 并创建 test.log。','cd 与 touch 分别负责切换目录与创建文件。','cd ~/vehicle-test/logs\ntouch test.log',s=>s.cwd===H+'/vehicle-test/logs'&&has(s,'test.log'))
+]),
+lesson('用户与文件权限','PERMISSIONS','解决脚本执行失败和文件权限问题，理解读、写、执行位。','基础',{'run_test.sh':{text:'echo "test started"\n',mode:'644'},'config.yaml':'speed: 20\n'},
+[['whoami','显示当前用户'],['ls -l','查看权限'],['chmod +x file','添加执行权限'],['chmod 644 file','读写权限'],['./run_test.sh','运行可执行脚本']],
+[
+t('识别当前用户','测试台架可能有多个账户，先确认当前身份。','输出当前的用户名。','whoami 就是“我是谁”。','whoami',s=>ev(s,'whoami')),
+t('检查文件权限','run_test.sh 无法直接执行，先查看权限。','使用 ls 的详细格式检查 run_test.sh。','ls -l 显示权限位。','ls -l run_test.sh\n-rw-r--r-- 表示所有者有读写权限，但无执行权限。',s=>ev(s,'ls',a=>a.some(x=>x.startsWith('-')&&x.includes('l')))),
+t('修复执行权限','为测试脚本添加执行权限并运行。','让 run_test.sh 获得所有者执行权限，再使用 ./run_test.sh 执行。','chmod u+x run_test.sh，然后执行脚本。','chmod +x run_test.sh\n./run_test.sh',s=>!!(Number(s.fs[H+'/run_test.sh'].mode[0])&1)&&ev(s,'./run_test.sh'))
+]),
+lesson('进程与资源诊断','PROCESSES','定位高占用的车辆仿真进程，检查系统资源。','基础',{},
+[['ps aux','进程列表'],['top','资源占用快照'],['kill <PID>','结束进程'],['free -h','内存使用'],['df -h','磁盘空间']],
+[
+t('定位仿真进程','车辆仿真程序响应迟缓，请检查当前运行的进程。','列出进程，识别 vehicle_sim 的 PID。','运行 ps aux。','ps aux\nvehicle_sim 的 PID 为 241。',s=>ev(s,'ps')||ev(s,'top')),
+t('检查内存与磁盘','排除资源不足的可能性。','分别查看内存与磁盘占用。','free -h 和 df -h 使用人类可读单位。','free -h\ndf -h',s=>ev(s,'free')&&ev(s,'df')),
+t('停止异常进程','模拟 vehicle_sim 进程失去响应，需要结束进程。','终止 PID 241，并再次检查进程列表。','kill 241 发出终止信号。','kill 241\nps aux',s=>!s.procs.some(p=>p.pid===241)&&s.events.findIndex(e=>e.cmd==='kill'&&e.ok)<s.events.findLastIndex(e=>e.cmd==='ps'&&e.ok))
+]),
+lesson('日志处理与管道','LOG ANALYSIS','从模拟车辆日志筛选错误，学习重定向和管道。','核心',{'vehicle.log':'INFO vehicle started\nINFO speed=20\nWARN steering delay\nERROR sensor timeout\nINFO speed=25\nERROR CAN timeout\n'},
+[['cat vehicle.log','阅读日志'],['grep ERROR file','筛选错误'],['tail -n 3 file','查看结尾'],['|','连接命令输出'],['wc -l','统计行数'],['> / >>','覆盖 / 追加']],
+[
+t('读取最近的日志','故障发生在测试后半段。','查看 vehicle.log 的最后 3 行。','tail -n 3 文件名。','tail -n 3 vehicle.log',s=>ev(s,'tail',a=>(a.includes('3')||a.includes('-3'))&&a.includes('vehicle.log'))),
+t('筛选并保存错误','从 vehicle.log 提取 ERROR 记录，便于提交问题单。','将所有 ERROR 行写入 errors.log。','grep ERROR vehicle.log > errors.log','grep ERROR vehicle.log > errors.log',s=>content(s,'~/errors.log').trim()==='ERROR sensor timeout\nERROR CAN timeout'),
+t('统计错误数量','使用管道将筛选结果交给计数命令。','不创建中间文件，用 grep 与 wc -l 输出错误行数。','管道将 grep 的标准输出传入 wc。','grep ERROR vehicle.log | wc -l\n预期结果：2',s=>ev(s,'wc',(a,e)=>a.includes('-l')&&e.line.includes('|')&&e.line.includes('grep')&&e.line.includes('ERROR')))
+]),
+lesson('Bash 自动化脚本','AUTOMATION','把重复的日志检查命令写入脚本，形成可复用测试流程。','核心',{'test.log':'PASS steering\nFAIL brake\nPASS throttle\n','check.sh':{text:'grep FAIL test.log\n',mode:'644'}},
+[['echo "text" > file','写入脚本'],['>>','追加脚本内容'],['bash script.sh','运行脚本'],['chmod +x','赋予执行权限'],['grep -c FAIL file','统计失败项']],
+[
+t('执行已有测试脚本','check.sh 中已包含一条失败日志检查命令。','使用 bash 运行 check.sh。','不需要执行权限即可运行 bash 文件。','bash check.sh',s=>ev(s,'bash',a=>a.includes('check.sh'))),
+t('构建自动化报告','将失败条目统计写入一个新脚本。','创建 report.sh，脚本内容包含 grep -c FAIL test.log。','echo "grep -c FAIL test.log" > report.sh','echo "grep -c FAIL test.log" > report.sh',s=>content(s,'~/report.sh').includes('grep -c FAIL test.log')),
+t('运行并保存报告','自动生成失败数量，以便以后对比测试结果。','运行 report.sh，将结果重定向到 summary.txt。','bash report.sh > summary.txt','bash report.sh > summary.txt',s=>content(s,'~/summary.txt').trim()==='1')
+]),
+lesson('网络与远程连接','NETWORKING','理解测试台架的网络连接、服务检查与远程登录流程。','进阶',{},
+[['ip addr','查看 IP 地址'],['ping -c 1 IP','测试连通性'],['curl URL','检查 HTTP 接口'],['ssh user@host','远程连接']],
+[
+t('查看网络地址','调试台架前，确认本机 IP。','查看模拟网卡及 IP 地址。','Linux 中常用 ip addr。','ip addr',s=>ev(s,'ip')),
+t('确认台架连通性','台架 IP 地址为 192.168.1.20。','向 192.168.1.20 发送一次 ping。','ping -c 1 192.168.1.20','ping -c 1 192.168.1.20',s=>ev(s,'ping',a=>a.includes('192.168.1.20'))),
+t('连接远程台架','先检查车辆健康接口，再练习 SSH 登录语法。','curl http://192.168.1.20/health，然后 SSH 到 tester@192.168.1.20。','使用 curl 和 ssh；本关不会连接真实服务器。','curl http://192.168.1.20/health\nssh tester@192.168.1.20',s=>ev(s,'curl',a=>a.includes('http://192.168.1.20/health'))&&ev(s,'ssh',a=>a.includes('tester@192.168.1.20')))
+]),
+lesson('环境变量与软件定位','ENVIRONMENT','管理仿真测试环境的路径和运行配置。','进阶',{'config':null},
+[['env','查看环境变量'],['echo $PATH','打印 PATH'],['export KEY=value','设置变量'],['printenv KEY','查看指定变量'],['which bash','定位命令（模拟）']],
+[
+t('检查 PATH','命令找不到时，首先检查 PATH 变量。','输出 PATH 的值。','echo $PATH 或 printenv PATH。','echo $PATH',s=>ev(s,'echo',a=>a.includes('$PATH'))||ev(s,'printenv',a=>a.includes('PATH'))),
+t('配置测试模式','设置环境变量，让后续测试使用模拟模式。','设置 TEST_MODE=simulation。','export TEST_MODE=simulation','export TEST_MODE=simulation',s=>s.env.TEST_MODE==='simulation'),
+t('检查配置与工具','验证变量，并定位 bash 的安装路径。','输出 TEST_MODE 的值，使用 which 查找 bash。','printenv TEST_MODE 以及 which bash。','printenv TEST_MODE\nwhich bash',s=>s.env.TEST_MODE==='simulation'&&(ev(s,'printenv',a=>a.includes('TEST_MODE'))||ev(s,'echo',a=>a.includes('$TEST_MODE')))&&ev(s,'which',a=>a.includes('bash')))
+]),
+lesson('综合实战：测试报告','ENGINEERING CAPSTONE','像一名测试工程师一样，从原始日志生成测试报告。','实战',{'raw':null,'raw/test.log':'PASS camera\nFAIL brake\nPASS steering\nFAIL lidar\nPASS gps\n'},
+[['mkdir -p','创建结果目录'],['cp source target','备份原始日志'],['grep FAIL file','提取故障'],['wc -l','统计错误'],['cat file','查看结果']],
+[
+t('建立结果目录并备份','原始日志应保留，避免分析过程中覆盖数据。','创建 results 目录，将 raw/test.log 复制为 results/raw-backup.log。','先 mkdir results，再 cp。','mkdir -p results\ncp raw/test.log results/raw-backup.log',s=>content(s,'~/results/raw-backup.log')===content(s,'~/raw/test.log')&&has(s,'~/results/raw-backup.log')),
+t('提取失败用例','生成一份仅包含失败用例的日志。','从 raw/test.log 提取全部 FAIL 行到 results/failures.log。','grep FAIL raw/test.log > results/failures.log','grep FAIL raw/test.log > results/failures.log',s=>content(s,'~/results/failures.log').trim()==='FAIL brake\nFAIL lidar'),
+t('生成最终统计','输出失败用例总数并查看报告。','通过管道将失败数保存至 results/count.txt，最后使用 cat 查看。','grep FAIL raw/test.log | wc -l > results/count.txt','grep FAIL raw/test.log | wc -l > results/count.txt\ncat results/count.txt',s=>content(s,'~/results/count.txt').trim()==='2'&&ev(s,'cat',a=>a.includes('results/count.txt')))
+])
+];
+if(typeof module!=='undefined')module.exports=courses;
+
+// app.js
+const $=id=>document.getElementById(id);
+let saved={};try{saved=JSON.parse(localStorage.getItem('shelllab-v1')||'{}')}catch{}
+let done=new Set(Array.isArray(saved.done)?saved.done:[]),selected=Math.min(Math.max(Number(saved.selected)||0,0),courses.length-1),idx=0,shell,history=[],histPos=0,completed=false;
+function save(){try{localStorage.setItem('shelllab-v1',JSON.stringify({done:[...done],selected,theme:document.body.classList.contains('dark')?'dark':'light'}))}catch{}}
+function el(tag,cls,text){let e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+const id=(i,j)=>i+'-'+j;
+const pathLabel=()=>shell.cwd.startsWith(shell.home)?'~'+shell.cwd.slice(shell.home.length):shell.cwd;
+function print(text,cls=''){if(!text)return;const line=el('div','log-line '+cls,text);$('history').appendChild(line);scrollTerminal()}
+function scrollTerminal(){$('terminal').scrollTop=$('terminal').scrollHeight}
+function nav(){const n=$('nav');n.replaceChildren();courses.forEach((c,i)=>{const count=c.tasks.filter((_,j)=>done.has(id(i,j))).length;const b=el('button','nav-btn'+(selected===i?' active':''));b.setAttribute('aria-current',selected===i?'page':'false');b.append(el('span','num',String(i+1).padStart(2,'0')));const label=el('span');label.append(el('strong','',c.title),el('small','',c.en));b.append(label,el('span','nav-count'+(count===3?' done':''),count===3?'✓':count+'/3'));b.onclick=()=>load(i);n.append(b)});$('progressText').textContent=done.size+' / '+courses.reduce((n,c)=>n+c.tasks.length,0);$('progressFill').style.width=(done.size/24*100)+'%'}
+function updateFS(){$('prompt').textContent='trainee@lab:'+pathLabel()+'$';$('cwd').textContent=pathLabel();const files=$('files');files.replaceChildren();for(const f of shell.list()){files.append(el('span','file '+(f.type==='dir'?'dir':''),(f.type==='dir'?'▰ ':'▤ ')+f.name))}if(!files.children.length)files.append(el('span','file','空目录'))}
+function renderTask(){let c=courses[selected],t=c.tasks[idx];completed=false;$('taskCounter').textContent=(idx+1)+' / '+c.tasks.length;$('taskTitle').textContent=t.title;$('taskDesc').textContent=t.desc;$('taskGoal').textContent=t.goal;$('hintbox').hidden=true;$('hintbox').textContent='';$('feedback').textContent=done.has(id(selected,idx))?'已完成过此任务，可再次练习。':'';$('feedback').className='';$('next').hidden=true;$('next').textContent=idx===c.tasks.length-1?(selected===courses.length-1?'完成本课程':'下一章节'):'下一题';$('next').disabled=false;check(false)}
+function load(i){selected=i;idx=0;shell=new Shell(courses[i].seed);history=[];histPos=0;$('history').replaceChildren();$('command').value='';const c=courses[i];$('eyebrow').textContent='MODULE '+String(i+1).padStart(2,'0')+' / '+c.en;$('lessonTitle').textContent=c.title;$('lessonDesc').textContent=c.desc;$('level').textContent=c.level;const cheat=$('cheat');cheat.replaceChildren();for(const [command,desc] of c.cheat){const row=el('div','cheat-row');row.append(el('code','',command),el('span','',desc));cheat.append(row)}print('ShellLab Linux [sandbox] · Bash subset','log-ok');print('已启动课程环境。输入 help 查看可用命令。\n','log-info');renderTask();updateFS();nav();save();$('command').focus()}
+function check(show=true){if(completed)return;const task=courses[selected].tasks[idx];if(!task.check(shell)){if(show){$('feedback').textContent='继续练习：任务条件尚未满足。';$('feedback').className=''}return}completed=true;done.add(id(selected,idx));$('feedback').textContent='✓ 任务完成！';$('feedback').className='success';$('next').hidden=false;nav();save();if(show)print('✓ 任务验证通过。','log-ok')}
+$('commandForm').addEventListener('submit',e=>{e.preventDefault();const line=$('command').value.trim();if(!line)return;history.push(line);histPos=history.length;$('command').value='';if(line==='clear'){$('history').replaceChildren();return}print($('prompt').textContent+' '+line,'log-command');if(line==='history'){print(history.map((l,i)=>(i+1)+'  '+l).join('\n'));return}const res=shell.run(line);print(res.out,res.error?'log-error':'');updateFS();check(!res.error);scrollTerminal()});
+$('command').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();histPos=Math.max(0,Math.min(history.length,histPos+(e.key==='ArrowUp'?-1:1)));$('command').value=history[histPos]||''}else if(e.key==='Tab'){const input=$('command'),words=input.value.split(/\s+/);const last=words.at(-1);const cmds='pwd ls cd mkdir touch cp mv rm cat echo grep wc tail head chmod ps kill free df bash printenv export ip ping curl ssh which help'.split(' ');let choices=(words.length===1?cmds:shell.list().map(f=>f.name+(f.type==='dir'?'/':''))).filter(x=>x.startsWith(last));if(choices.length){e.preventDefault();if(choices.length===1){words[words.length-1]=choices[0];input.value=words.join(' ')}else print(choices.join('  '),'log-info')}}});
+$('terminal').addEventListener('click',e=>{if(e.target.closest('button')||window.getSelection()?.toString())return;$('command').focus()});
+$('hint').onclick=()=>{$('hintbox').hidden=false;$('hintbox').textContent=courses[selected].tasks[idx].hint};
+$('solution').onclick=()=>{$('hintbox').hidden=false;$('hintbox').textContent=courses[selected].tasks[idx].solution};
+$('next').onclick=()=>{if(!completed)return;if(idx<courses[selected].tasks.length-1){idx++;renderTask();$('command').focus()}else if(selected<courses.length-1)load(selected+1);else{$('feedback').textContent=done.size===24?'🎉 已完成全部 24 项实训！':'本章完成！可回到其他章节完成剩余任务。';$('next').disabled=true}};
+$('clear').onclick=()=>{$('history').replaceChildren();$('command').focus()};
+$('restart').onclick=()=>{if(confirm('重置本章模拟文件系统，从第一题开始？已完成进度不会清除。'))load(selected)};
+$('resetAll').onclick=()=>{if(confirm('清除全部课程进度并重新开始？')){done.clear();load(0)}};
+$('theme').onclick=()=>{document.body.classList.toggle('dark');save()};
+if(saved.theme==='dark')document.body.classList.add('dark');load(selected);
+
+</script></body></html>
